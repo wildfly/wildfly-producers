@@ -10,7 +10,7 @@
   <parent>
     <groupId>org.jboss</groupId>
     <artifactId>jboss-parent</artifactId>
-    <version>50</version>
+    <version>52</version>
   </parent>
 
   <groupId>org.jboss.universe.producer</groupId>
@@ -48,9 +48,19 @@
 
   <properties>
 
-        <!-- Repository Deployment Settings -->
-        <nexus.repository.staging>wildfly-staging</nexus.repository.staging>
-        <nexus.staging.tag>wildfly-producers-${project.version}</nexus.staging.tag>
+        <!-- maven-release-plugin configuration -->
+        <preparationGoals>clean install</preparationGoals>
+        <autoVersionSubmodules>true</autoVersionSubmodules>
+        <releaseProfiles>central-release</releaseProfiles>
+        <signTag>true</signTag>
+        <tagNameFormat>@{project.version}</tagNameFormat>
+        <arguments>-DskipTests -Dcentral.autoPublish=${central.autoPublish} -Dcentral.waitUntil=${central.waitUntil} -Drelease</arguments>
+        <!-- Do not push changes by default when using the maven-release-plugin:prepare -->
+        <pushChanges>false</pushChanges>
+        <!-- Use the local directory when using perform -->
+        <localCheckout>true</localCheckout>
+        <!-- Maven Central properties -->
+        <central.deploymentName>wildfly-producers-${project.version}</central.deploymentName>
         
         <!--
         Dependency versions. Please keep alphabetical.
@@ -1210,12 +1220,35 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-java</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>17</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+          <execution>
+            <id>enforce-java-version</id>
+            <phase>none</phase>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 
   <profiles>
     <profile>
-      <id>jboss-release</id>
+      <id>release</id>
       <!-- Maven Central requires javadoc and source jars. Create empty ones. -->
       <build>
         <plugins>
