@@ -411,6 +411,16 @@
                       <version-range>[35.0-alpha,36)</version-range>
                       <version-exclude-regex>.*-redhat-[0-9][0-9][0-9][0-9][0-9]</version-exclude-regex>
                     </channel>
+                    <channel>
+                      <name>36.0</name>
+                      <version-range>[36.0-alpha,36.1)</version-range>
+                      <version-exclude-regex>.*-redhat-[0-9][0-9][0-9][0-9][0-9]</version-exclude-regex>
+                    </channel>
+                    <channel>
+                      <name>36</name>
+                      <version-range>[36.0-alpha,37)</version-range>
+                      <version-exclude-regex>.*-redhat-[0-9][0-9][0-9][0-9][0-9]</version-exclude-regex>
+                    </channel>
                   </channels>
                   <defaultChannel>current</defaultChannel>
                 </producer>
@@ -740,6 +750,14 @@
                       <name>43</name>
                       <version-range>[43.0-alpha,44)</version-range>
                     </channel>
+                    <channel>
+                      <name>44.0</name>
+                      <version-range>[44.0-alpha,44.1)</version-range>
+                    </channel>
+                    <channel>
+                      <name>44</name>
+                      <version-range>[44.0-alpha,45)</version-range>
+                    </channel>
                   </channels>
                   <defaultChannel>current</defaultChannel>
                 </producer>
@@ -1012,6 +1030,14 @@
                       <name>43</name>
                       <version-range>[43.0-alpha,44)</version-range>
                     </channel>
+                    <channel>
+                      <name>44.0</name>
+                      <version-range>[44.0-alpha,44.1)</version-range>
+                    </channel>
+                    <channel>
+                      <name>44</name>
+                      <version-range>[44.0-alpha,45)</version-range>
+                    </channel>
                   </channels>
                   <defaultChannel>current</defaultChannel>
                 </producer>
@@ -1211,6 +1237,14 @@
                     <channel>
                       <name>43</name>
                       <version-range>[43.0-alpha,44)</version-range>
+                    </channel>
+                    <channel>
+                      <name>44.0</name>
+                      <version-range>[44.0-alpha,44.1)</version-range>
+                    </channel>
+                    <channel>
+                      <name>44</name>
+                      <version-range>[44.0-alpha,45)</version-range>
                     </channel>
                   </channels>
                   <defaultChannel>current</defaultChannel>
